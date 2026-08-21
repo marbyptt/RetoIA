@@ -1,0 +1,32 @@
+flowchart TD
+    PI["Portal de\nIntermediarios"] --> MS["MuleSoft"]
+    MS --> MC["Marketing Cloud\n(outbound)"]
+
+    subgraph SF["Salesforce"]
+        MC
+        DE["Digital Engagement\n(inbound / paso asesor)"]
+    end
+
+    UCP["Unify Number / UCP\n(Data Cloud — SKU no contratado)"]
+    META["Meta Business Account\n— línea única de WhatsApp"]
+    INT["Intermediario"]
+    AG["Agente de servicio"]
+
+    MC -->|"envío masivo"| UCP
+    UCP -->|"orquesta salida"| META
+    META <-->|"conversación"| INT
+    META -->|"respuesta entrante"| UCP
+    UCP -->|"enruta a"| DE
+    DE -->|"paso asesor\nsi se requiere"| AG
+
+    classDef portal fill:#E8F0FE,stroke:#4472C4,stroke-width:1.5px,color:#1F2937
+    classDef sf fill:#E6F4EA,stroke:#2E7D32,stroke-width:1.5px,color:#1F2937
+    classDef ucp fill:#F3E8FD,stroke:#7B1FA2,stroke-width:2px,color:#1F2937
+    classDef meta fill:#FFF4E5,stroke:#C77F00,stroke-width:1.5px,color:#1F2937
+    classDef user fill:#FDECEC,stroke:#C62828,stroke-width:1.5px,color:#1F2937
+
+    class PI,MS portal
+    class MC,DE sf
+    class UCP ucp
+    class META meta
+    class INT,AG user

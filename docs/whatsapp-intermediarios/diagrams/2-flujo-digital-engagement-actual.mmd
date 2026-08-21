@@ -1,0 +1,19 @@
+flowchart TD
+    A["Intermediario / Cliente"] -->|"Escribe al número"| B["Línea WhatsApp\nDigital Engagement"]
+    B --> C["Conector / OmniFlow\nde entrada"]
+    C -->|"siempre dirige a"| D["Bot 'Buena Venta'\n(árbol de decisión)"]
+    D -.->|"consulta FAQ"| K[("Salesforce\nKnowledge")]
+    D -->|"requiere atención humana\n('paso asesor')"| F["Cola de trabajo\nOmni-Channel"]
+    F --> G["Agente de servicio\ndisponible"]
+
+    classDef user fill:#FDECEC,stroke:#C62828,stroke-width:1.5px,color:#1F2937
+    classDef channel fill:#E8F0FE,stroke:#4472C4,stroke-width:1.5px,color:#1F2937
+    classDef bot fill:#FFF4E5,stroke:#C77F00,stroke-width:1.5px,color:#1F2937
+    classDef know fill:#F3E8FD,stroke:#7B1FA2,stroke-width:1.5px,color:#1F2937
+    classDef queue fill:#E6F4EA,stroke:#2E7D32,stroke-width:1.5px,color:#1F2937
+
+    class A user
+    class B,C channel
+    class D bot
+    class K know
+    class F,G queue

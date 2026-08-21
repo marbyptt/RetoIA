@@ -1,0 +1,29 @@
+erDiagram
+    ACCOUNT ||--o{ CONTACT : tiene
+    ACCOUNT ||--o{ CASE : genera
+    ACCOUNT ||--o{ MESSAGINGSESSION : "vincula (o huérfana)"
+    CONTACT ||--o{ MESSAGINGSESSION : participa
+    CASE ||--o{ MESSAGINGSESSION : asociada
+    MESSAGINGENDUSER ||--o{ MESSAGINGSESSION : origina
+
+    ACCOUNT {
+        string RecordType "Intermediario"
+        string Name
+    }
+    CONTACT {
+        string Name
+        string Phone "WhatsApp"
+    }
+    CASE {
+        string Subject
+        string Status "MVP"
+    }
+    MESSAGINGSESSION {
+        string Status
+        datetime StartTime
+        datetime EndTime
+        string relatedRecord "Account/Contact/Case"
+    }
+    MESSAGINGENDUSER {
+        string MessagingPlatformKey "núm. WhatsApp"
+    }

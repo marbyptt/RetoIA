@@ -1,0 +1,24 @@
+flowchart TD
+    A["Intermediario escribe\nprimer mensaje a la línea\nDigital Engagement"] --> B["Conector / OmniFlow\nde entrada"]
+    B --> C{"¿Palabra clave de\nintermediarios presente?\n(ej. 'bienvenido intermediario')"}
+    C -->|"Sí"| D["Cola 'Paso Asesor'\nIntermediarios"]
+    C -->|"No (flujo actual)"| E["Bot 'Buena Venta'\n(árbol de decisión)"]
+    D --> F["Agente de servicio\n— atención a intermediarios"]
+    E -->|"paso asesor"| G["Cola Omni-Channel\ngeneral"]
+
+    R["Riesgo: depende de que el\nintermediario module el mensaje\nde inicio; consume capacidad de la\nlicencia compartida del bot actual"]
+    C -.-> R
+
+    classDef user fill:#FDECEC,stroke:#C62828,stroke-width:1.5px,color:#1F2937
+    classDef channel fill:#E8F0FE,stroke:#4472C4,stroke-width:1.5px,color:#1F2937
+    classDef decision fill:#FFF9C4,stroke:#F9A825,stroke-width:1.5px,color:#1F2937
+    classDef newflow fill:#E6F4EA,stroke:#2E7D32,stroke-width:1.5px,color:#1F2937
+    classDef oldflow fill:#FFF4E5,stroke:#C77F00,stroke-width:1.5px,color:#1F2937
+    classDef risk fill:#FCE4EC,stroke:#AD1457,stroke-width:1px,color:#1F2937,stroke-dasharray: 4 3
+
+    class A user
+    class B channel
+    class C decision
+    class D,F newflow
+    class E,G oldflow
+    class R risk
